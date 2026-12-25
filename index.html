@@ -155,3 +155,16 @@ btn.textContent = "📜 Traditional Scroll View (Right-to-Left)";
 }
 renderPoem();
     </script>, </body>, </html>
+      const btn = document.getElementById("mode-btn");
+      if (isVertical) {
+        poemBody.classList.add("vertical-mode");
+        btn.textContent = "📖 Modern View (Left-to-Right)";
+      } else {
+        poemBody.classList.remove("vertical-mode");
+        btn.textContent = "📜 Traditional Scroll View (Right-to-Left)";
+      }
+    }
+    renderPoem();
+  </script>
+</body>
+</html>
