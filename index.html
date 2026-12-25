@@ -1,87 +1,139 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Color Clock</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html, body {
-    height: 100%;
-    background: black;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Noto Sans SC', sans-serif;
-    color: white;
-  }
-
-  .title {
-    font-size: 32px;
-    margin-bottom: 30px;
-    letter-spacing: 2px;
-  }
-
-  .clock {
-    font-size: 24px;
-    margin: 10px 0;
-    text-align: center;
-    width: 60vw;           /* kétszer szélesebb, mint korábban */
-    padding: 10px 0;
-    border-radius: 8px;
-    background-color: rgba(255,255,255,0.1); /* halvány háttér a színes hatás miatt */
-    transition: background 0.5s;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>József Lipták – Profile & Classical Chinese</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(135deg, #1b2838 0%, #0f172a 100%); color: #e2e8f0; margin: 0; padding: 30px 15px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+        .profile-card { background: #ffffff; color: #1e293b; border-radius: 16px; max-width: 750px; width: 90%; padding: 30px 35px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+        .mau-photo { width: 145px; height: 145px; border-radius: 50%; object-fit: cover; border: 4px solid #d97706; box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); flex-shrink: 0; }
+        .profile-info { flex: 1; min-width: 240px; }
+        .profile-info h1 { margin: 0 0 4px 0; font-size: 28px; color: #0f172a; }
+        .profile-role { font-size: 15px; color: #d97706; font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .profile-location { font-size: 14px; color: #64748b; margin-bottom: 14px; }
+        .profile-bio { font-size: 16px; line-height: 1.6; margin: 0 0 10px 0; }
+        .mau-note { font-size: 15px; color: #475569; margin: 0; }
+        .scroll-container { background: linear-gradient(180deg, #f4ebd9 0%, #e6d5b8 100%); color: #2b1d0e; border-top: 14px solid #5c3a21; border-bottom: 14px solid #5c3a21; border-left: 3px solid #cbb692; border-right: 3px solid #cbb692; border-radius: 6px; padding: 30px 35px; max-width: 750px; width: 90%; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); text-align: center; }
+        .controls { margin-bottom: 20px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+        button { background: #7a2021; color: #f4ebd9; border: 1px solid #d4af37; padding: 9px 16px; font-size: 14px; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
+        button:hover { background: #9e2a2b; transform: translateY(-2px); }
+        .poem-header { margin-bottom: 20px; border-bottom: 1px solid rgba(43, 29, 14, 0.2); padding-bottom: 12px; }
+        .poem-title { font-size: 36px; font-family: "SimSun", "PMingLiU", serif; font-weight: bold; letter-spacing: 6px; margin: 0; }
+        .poem-author { font-size: 17px; color: #7a2021; margin-top: 5px; font-weight: bold; }
+        .poem-body { display: flex; flex-direction: column; gap: 15px; align-items: center; margin: 18px 0; }
+        .poem-body.vertical-mode { flex-direction: row-reverse; justify-content: center; gap: 28px; padding: 15px 0; }
+        .poem-line { display: flex; gap: 12px; align-items: center; padding: 5px 10px; border-radius: 8px; }
+        .poem-body.vertical-mode .poem-line { flex-direction: column; gap: 10px; }
+        .char-box { font-size: 44px; font-family: "SimSun", "PMingLiU", serif; cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: transform 0.2s, color 0.2s, background 0.2s; user-select: none; }
+        .char-box:hover { color: #9e2a2b; transform: scale(1.15); background: rgba(212, 175, 55, 0.25); }
+        .char-box.active { background: #7a2021; color: #f4ebd9; }
+        .speak-line-btn { background: transparent; color: #7a2021; border: 1px solid #7a2021; padding: 4px 10px; font-size: 13px; border-radius: 12px; }
+        .speak-line-btn:hover { background: #7a2021; color: #f4ebd9; }
+        #char-inspector { margin-top: 20px; padding: 14px; background: rgba(43, 29, 14, 0.07); border: 1px dashed #7a2021; border-radius: 8px; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .inspector-hanzi { font-size: 26px; font-family: "SimSun", serif; font-weight: bold; color: #7a2021; }
+        .translation-box { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(43, 29, 14, 0.2); font-style: italic; line-height: 1.7; font-size: 16px; color: #3d2b18; }
+    </style>
 </head>
 <body>
+    <div class="profile-card">
+        <img src="assets/makka.jpg" alt="Mau the cat" class="mau-photo">
+        <div class="profile-info">
+            <h1>József Lipták</h1>
+            <div class="profile-role">Retired • Lifelong Learner</div>
+            <div class="profile-location">📍 Nyárád, Veszprém County, Hungary</div>
+            <p class="profile-bio">
+                I strive to live a healthy life — I enjoy gardening, hiking, and above all, <strong>learning new things</strong> (including coding and languages).
+            </p>
+            <p class="mau-note">
+                🐾 My favorite cat is <em>Mau</em>.
+            </p>
+        </div>
+    </div>
 
-<div class="title">El Camino</div>
+    <div class="scroll-container">
+        <div class="controls">
+            <button onclick="readFullPoem()">🔊 Recite Full Poem</button>
+            <button onclick="toggleVertical()" id="mode-btn">📜 Traditional Scroll View (Right-to-Left)</button>
+        </div>
+        <div class="poem-header">
+            <h2 class="poem-title">靜夜思</h2>
+            <div class="poem-author">李白 (Li Bai) – Quiet Night Thought</div>
+        </div>
+        <div class="poem-body" id="poem-body"></div>
+        <div id="char-inspector">
+            <em>Click on any Chinese character to explore its Classical Chinese meaning and pronunciation!</em>
+        </div>
+        <div class="translation-box">
+            “Before my bed, the bright moonlight shines,<br>
+            I wondered if it were frost upon the ground.<br>
+            I raise my head to gaze at the bright moon,<br>
+            I lower my head and think of home.”
+        </div>
+    </div>
 
-<div id="bp" class="clock"></div>
-<div id="madrid" class="clock"></div>
-<div id="lisbon" class="clock"></div>
-
-<script>
-const cities = [
-  { name: 'Budapest', offset: 1, elementId: 'bp' },
-  { name: 'Madrid', offset: 0, elementId: 'madrid' },
-  { name: 'Lisbon', offset: 0, elementId: 'lisbon' }
-];
-
-function pad(num) {
-  return num.toString().padStart(2, '0');
-}
-
-function updateClocks() {
-  const now = new Date();
-
-  cities.forEach(city => {
-    let hours = now.getUTCHours() + city.offset;
-    if (hours < 0) hours += 24;
-    if (hours >= 24) hours -= 24;
-
-    const minutes = now.getUTCMinutes();
-    const seconds = now.getUTCSeconds();
-
-    const display = `${city.name}  ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-    const el = document.getElementById(city.elementId);
-    el.textContent = display;
-
-    // Mindhárom város sávja kicsit különböző árnyalatú
-    el.style.backgroundColor = `hsl(${hours * 15}, 70%, 40%)`;
-  });
-
-  setTimeout(updateClocks, 1000);
-}
-
-updateClocks();
-</script>
+    <script>
+        const poemLines = [
+            { full: "床前明月光", words: [ { c: "床", p: "chuáng", m: "bed (or well-curb in ancient texts)" }, { c: "前", p: "qián", m: "before, in front of" }, { c: "明", p: "míng", m: "bright, luminous" }, { c: "月", p: "yuè", m: "moon" }, { c: "光", p: "guāng", m: "light, gleam" } ] },
+            { full: "疑是地上霜", words: [ { c: "疑", p: "yí", m: "to suspect, to wonder" }, { c: "是", p: "shì", m: "to be / this (classical pronoun)" }, { c: "地", p: "dì", m: "earth, ground" }, { c: "上", p: "shàng", m: "upon, on top of" }, { c: "霜", p: "shuāng", m: "frost, hoarfrost" } ] },
+            { full: "舉頭望明月", words: [ { c: "舉", p: "jǔ", m: "to raise, to lift up" }, { c: "頭", p: "tóu", m: "head" }, { c: "望", p: "wàng", m: "to gaze into the distance" }, { c: "明", p: "míng", m: "bright, clear" }, { c: "月", p: "yuè", m: "moon" } ] },
+            { full: "低頭思故鄉", words: [ { c: "低", p: "dī", m: "to lower, to bow down" }, { c: "頭", p: "tóu", m: "head" }, { c: "思", p: "sī", m: "to think of, to long for" }, { c: "故", p: "gù", m: "old, former, ancient" }, { c: "鄉", p: "xiāng", m: "hometown, native land" } ] }
+        ];
+        const poemBody = document.getElementById("poem-body");
+        let isVertical = false;
+        function renderPoem() {
+            poemBody.innerHTML = "";
+            poemLines.forEach(line => {
+                const lineDiv = document.createElement("div");
+                lineDiv.className = "poem-line";
+                line.words.forEach(word => {
+                    const charSpan = document.createElement("span");
+                    charSpan.className = "char-box";
+                    charSpan.textContent = word.c;
+                    charSpan.onclick = () => inspectChar(word, charSpan);
+                    lineDiv.appendChild(charSpan);
+                });
+                const speakBtn = document.createElement("button");
+                speakBtn.className = "speak-line-btn";
+                speakBtn.textContent = "🔊";
+                speakBtn.onclick = () => speakText(line.full);
+                lineDiv.appendChild(speakBtn);
+                poemBody.appendChild(lineDiv);
+            });
+        }
+        function inspectChar(word, element) {
+            document.querySelectorAll(".char-box").forEach(el => el.classList.remove("active"));
+            element.classList.add("active");
+            speakText(word.c);
+            document.getElementById("char-inspector").innerHTML = `<span class="inspector-hanzi">${word.c}</span><span><strong>[${word.p}]</strong> — Classical meaning: <strong>${word.m}</strong></span>`;
+        }
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.75;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+        function readFullPoem() {
+            speakText("靜夜思。李白。" + poemLines.map(l => l.full).join("。"));
+        }
+        function toggleVertical() {
+            isVertical = !isVertical;
+            const btn = document.getElementById("mode-btn");
+            if (isVertical) {
+                poemBody.classList.add("vertical-mode");
+                btn.textContent = "📖 Modern View (Left-to-Right)";
+            } else {
+                poemBody.classList.remove("vertical-mode");
+                btn.textContent = "📜 Traditional Scroll View (Right-to-Left)";
+            }
+        }
+        renderPoem();
+    </script>
+</body>
+</html>
 
 </body>
 </html>
