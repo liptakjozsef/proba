@@ -4,261 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>József Lipták – Mau & Classical Chinese</title>
-  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link href="https://bootstrapcdn.com" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 45px 15px;
-      gap: 35px;
-      background: url('assets/Japán.jpg') no-repeat center center fixed;
-      background-size: cover;
-      line-height: 1.5;
-      letter-spacing: 0.01em;
-      color: black;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    /* Eredeti Mau névjegykártya stílus */
-    .profile-card {
-      width: 480px;
-      max-width: calc(100vw - 20px);
-      background-color: hsla(0, 0%, 100%, 0.78);
-      border-radius: 10px;
-      box-shadow: hsla(0, 0%, 0%, 0.8) 10px 10px 80px;
-      padding-bottom: 25px;
-      margin-top: 15px;
-    }
-    .head, .links {
-      text-align: center;
-    }
-    .head, .content {
-      width: 90%;
-      margin: 0 auto;
-    }
-    .profile-image {
-      margin-top: -35px;
-      margin-bottom: 10px;
-    }
-    .profile-image img {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      padding: 2px;
-      background-color: #666;
-      object-fit: cover;
-      filter: grayscale(40%);
-      transition: all 0.5s ease-in-out;
-    }
-    .profile-image img:hover {
-      filter: grayscale(0%);
-      transform: scale(1.25);
-    }
-    .name-headline h1 {
-      font-size: 26px;
-      margin-bottom: 4px;
-    }
-    .name-headline h2 {
-      font-size: 17px;
-      color: #444;
-      font-weight: normal;
-    }
-    .name-headline p {
-      margin-top: 8px;
-      font-size: 15px;
-    }
-    .name-headline i {
-      margin-right: 6px;
-      color: #7a2021;
-    }
-    .content {
-      border-top: 1px solid hsla(0, 0%, 30%, 0.6);
-      margin-top: 18px;
-      padding: 18px 15px 0 15px;
-    }
-    .about {
-      text-align: left;
-      margin-bottom: 20px;
-      font-size: 16px;
-    }
-    .about::first-letter {
-      font-family: "Cinzel Decorative", Georgia, serif;
-      font-size: 32px;
-      font-weight: bold;
-    }
-    .links h2 {
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-    .links ul {
-      list-style-type: none;
-    }
-    .links li {
-      display: inline-block;
-      margin: 0 8px;
-    }
-    .links a {
-      color: #222;
-      text-decoration: none;
-      font-size: 18px;
-      transition: color 0.2s;
-    }
-    .links a:hover {
-      color: #7a2021;
-    }
-
-    /* Klasszikus kínai vers tekercs stílus */
-    .scroll-container {
-      width: 560px;
-      max-width: calc(100vw - 20px);
-      background: linear-gradient(180deg, rgba(244, 235, 217, 0.95) 0%, rgba(230, 213, 184, 0.95) 100%);
-      color: #2b1d0e;
-      border-top: 12px solid #5c3a21;
-      border-bottom: 12px solid #5c3a21;
-      border-left: 3px solid #cbb692;
-      border-right: 3px solid #cbb692;
-      border-radius: 6px;
-      padding: 25px 25px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
-      text-align: center;
-      font-family: 'Georgia', serif;
-    }
-    .controls {
-      margin-bottom: 18px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    button {
-      background: #7a2021;
-      color: #f4ebd9;
-      border: 1px solid #d4af37;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-family: 'Segoe UI', sans-serif;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    button:hover {
-      background: #9e2a2b;
-      transform: translateY(-2px);
-    }
-    .poem-header {
-      margin-bottom: 16px;
-      border-bottom: 1px solid rgba(43, 29, 14, 0.2);
-      padding-bottom: 10px;
-    }
-    .poem-title {
-      font-size: 32px;
-      font-family: "SimSun", "PMingLiU", serif;
-      font-weight: bold;
-      letter-spacing: 6px;
-    }
-    .poem-author {
-      font-size: 15px;
-      color: #7a2021;
-      margin-top: 4px;
-      font-weight: bold;
-    }
-    .poem-body {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      margin: 15px 0;
-    }
-    .poem-body.vertical-mode {
-      flex-direction: row-reverse;
-      justify-content: center;
-      gap: 24px;
-      padding: 10px 0;
-    }
-    .poem-line {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-    .poem-body.vertical-mode .poem-line {
-      flex-direction: column;
-      gap: 8px;
-    }
-    .char-box {
-      font-size: 40px;
-      font-family: "SimSun", "PMingLiU", serif;
-      cursor: pointer;
-      padding: 3px 7px;
-      border-radius: 6px;
-      transition: transform 0.2s, color 0.2s, background 0.2s;
-      user-select: none;
-    }
-    .char-box:hover {
-      color: #9e2a2b;
-      transform: scale(1.15);
-      background: rgba(212, 175, 55, 0.25);
-    }
-    .char-box.active {
-      background: #7a2021;
-      color: #f4ebd9;
-    }
-    .speak-line-btn {
-      background: transparent;
-      color: #7a2021;
-      border: 1px solid #7a2021;
-      padding: 3px 9px;
-      font-size: 12px;
-      border-radius: 12px;
-    }
-    .speak-line-btn:hover {
-      background: #7a2021;
-      color: #f4ebd9;
-    }
-    #char-inspector {
-      margin-top: 16px;
-      padding: 12px;
-      background: rgba(43, 29, 14, 0.07);
-      border: 1px dashed #7a2021;
-      border-radius: 8px;
-      min-height: 44px;
-      font-family: 'Segoe UI', sans-serif;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .inspector-hanzi {
-      font-size: 24px;
-      font-family: "SimSun", serif;
-      font-weight: bold;
-      color: #7a2021;
-    }
-    .translation-box {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(43, 29, 14, 0.2);
-      font-style: italic;
-      line-height: 1.6;
-      font-size: 15px;
-      color: #3d2b18;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 45px 15px; gap: 35px; background: url('assets/Japán.jpg') no-repeat center center fixed; background-size: cover; line-height: 1.5; letter-spacing: 0.01em; color: black; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    .profile-card { width: 480px; max-width: calc(100vw - 20px); background-color: hsla(0, 0%, 100%, 0.82); border-radius: 10px; box-shadow: hsla(0, 0%, 0%, 0.8) 10px 10px 80px; padding-bottom: 25px; margin-top: 15px; }
+    .head, .links { text-align: center; }
+    .head, .content { width: 90%; margin: 0 auto; }
+    .profile-image { margin-top: -35px; margin-bottom: 10px; }
+    .profile-image img { width: 130px; height: 130px; border-radius: 50%; padding: 2px; background-color: #666; object-fit: cover; filter: grayscale(40%); transition: all 0.5s ease-in-out; }
+    .profile-image img:hover { filter: grayscale(0%); transform: scale(1.25); }
+    .name-headline h1 { font-size: 26px; margin-bottom: 4px; }
+    .name-headline h2 { font-size: 17px; color: #444; font-weight: normal; }
+    .name-headline p { margin-top: 8px; font-size: 15px; }
+    .name-headline i { margin-right: 6px; color: #7a2021; }
+    .content { border-top: 1px solid hsla(0, 0%, 30%, 0.6); margin-top: 18px; padding: 18px 15px 0 15px; }
+    .about { text-align: left; margin-bottom: 20px; font-size: 16px; }
+    .about::first-letter { font-family: "Cinzel Decorative", Georgia, serif; font-size: 32px; font-weight: bold; }
+    .links h2 { font-size: 16px; margin-bottom: 10px; }
+    .links ul { list-style-type: none; }
+    .links li { display: inline-block; margin: 0 8px; }
+    .links a { color: #222; text-decoration: none; font-size: 18px; transition: color 0.2s; }
+    .links a:hover { color: #7a2021; }
+    .scroll-container { width: 560px; max-width: calc(100vw - 20px); background: linear-gradient(180deg, rgba(244, 235, 217, 0.95) 0%, rgba(230, 213, 184, 0.95) 100%); color: #2b1d0e; border-top: 12px solid #5c3a21; border-bottom: 12px solid #5c3a21; border-left: 3px solid #cbb692; border-right: 3px solid #cbb692; border-radius: 6px; padding: 25px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75); text-align: center; font-family: 'Georgia', serif; }
+    .controls { margin-bottom: 18px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    button { background: #7a2021; color: #f4ebd9; border: 1px solid #d4af37; padding: 8px 14px; font-size: 13px; font-family: 'Segoe UI', sans-serif; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
+    button:hover { background: #9e2a2b; transform: translateY(-2px); }
+    .poem-header { margin-bottom: 16px; border-bottom: 1px solid rgba(43, 29, 14, 0.2); padding-bottom: 10px; }
+    .poem-title { font-size: 32px; font-family: "SimSun", "PMingLiU", serif; font-weight: bold; letter-spacing: 6px; }
+    .poem-author { font-size: 15px; color: #7a2021; margin-top: 4px; font-weight: bold; }
+    .poem-body { display: flex; flex-direction: column; gap: 12px; align-items: center; margin: 15px 0; }
+    .poem-body.vertical-mode { flex-direction: row-reverse; justify-content: center; gap: 24px; padding: 10px 0; }
+    .poem-line { display: flex; gap: 10px; align-items: center; padding: 4px 8px; border-radius: 8px; }
+    .poem-body.vertical-mode .poem-line { flex-direction: column; gap: 8px; }
+    .char-box { font-size: 40px; font-family: "SimSun", "PMingLiU", serif; cursor: pointer; padding: 3px 7px; border-radius: 6px; transition: transform 0.2s, color 0.2s, background 0.2s; user-select: none; }
+    .char-box:hover { color: #9e2a2b; transform: scale(1.15); background: rgba(212, 175, 55, 0.25); }
+    .char-box.active { background: #7a2021; color: #f4ebd9; }
+    .speak-line-btn { background: transparent; color: #7a2021; border: 1px solid #7a2021; padding: 3px 9px; font-size: 12px; border-radius: 12px; }
+    .speak-line-btn:hover { background: #7a2021; color: #f4ebd9; }
+    #char-inspector { margin-top: 16px; padding: 12px; background: rgba(43, 29, 14, 0.07); border: 1px dashed #7a2021; border-radius: 8px; min-height: 44px; font-family: 'Segoe UI', sans-serif; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .inspector-hanzi { font-size: 24px; font-family: "SimSun", serif; font-weight: bold; color: #7a2021; }
+    .translation-box { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(43, 29, 14, 0.2); font-style: italic; line-height: 1.6; font-size: 15px; color: #3d2b18; }
   </style>
 </head>
 <body>
-
-  <!-- Eredeti Mau névjegykártya angolul -->
   <div class="profile-card">
     <div class="head">
       <div class="profile-image">
@@ -278,16 +67,14 @@
       <section class="links">
         <h2>Contact me via:</h2>
         <ul>
-          <li><a href="https://twitter.com/#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-          <li><a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox/#" aria-label="Email"><i class="fa fa-envelope-o" aria-hidden="true"></i></a></li>
-          <li><a href="https://www.facebook.com/messages/t/100001889720420/#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-          <li><a id="hometown" href="https://orange.codeberryschool.com/b/hu-hu-website-creator-course-g-wm-p3i/html-basics/reminy/0" target="_blank">Codeberry</a></li>
+          <li><a href="https://twitter.com" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://google.com" aria-label="Email"><i class="fa fa-envelope-o" aria-hidden="true"></i></a></li>
+          <li><a href="https://facebook.com" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+          <li><a id="hometown" href="https://codeberryschool.com" target="_blank">Codeberry</a></li>
         </ul>
       </section>
     </div>
   </div>
-
-  <!-- Klasszikus kínai vers az unokádnak -->
   <div class="scroll-container">
     <div class="controls">
       <button onclick="readFullPoem()">🔊 Recite Full Poem</button>
@@ -308,7 +95,6 @@
       I lower my head and think of home.”
     </div>
   </div>
-
   <script>
     const poemLines = [
       { full: "床前明月光", words: [ { c: "床", p: "chuáng", m: "bed (or well-curb in ancient texts)" }, { c: "前", p: "qián", m: "before, in front of" }, { c: "明", p: "míng", m: "bright, luminous" }, { c: "月", p: "yuè", m: "moon" }, { c: "光", p: "guāng", m: "light, gleam" } ] },
@@ -325,3 +111,47 @@
         lineDiv.className = "poem-line";
         line.words.forEach(word => {
           const charSpan = document.createElement("span");
+          charSpan.className = "char-box";
+          charSpan.textContent = word.c;
+          charSpan.onclick = () => inspectChar(word, charSpan);
+          lineDiv.appendChild(charSpan);
+        });
+        const speakBtn = document.createElement("button");
+        speakBtn.className = "speak-line-btn";
+        speakBtn.textContent = "🔊";
+        speakBtn.onclick = () => speakText(line.full);
+        lineDiv.appendChild(speakBtn);
+        poemBody.appendChild(lineDiv);
+      });
+    }
+    function inspectChar(word, element) {
+      document.querySelectorAll(".char-box").forEach(el => el.classList.remove("active"));
+      element.classList.add("active");
+      speakText(word.c);
+      document.getElementById("char-inspector").innerHTML = `<span class="inspector-hanzi">${word.c}</span><span><strong>[${word.p}]</strong> — Classical meaning: <strong>${word.m}</strong></span>`;
+    }
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = 0.75;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+    function readFullPoem() {
+      speakText("靜夜思。李白。" + poemLines.map(l => l.full).join("。"));
+    }
+    function toggleVertical() {
+      isVertical = !isVertical;
+const btn = document.getElementById("mode-btn");
+if (isVertical) {
+poemBody.classList.add("vertical-mode");
+btn.textContent = "📖 Modern View (Left-to-Right)";
+} else {
+poemBody.classList.remove("vertical-mode");
+btn.textContent = "📜 Traditional Scroll View (Right-to-Left)";
+}
+}
+renderPoem();
+    </script>, </body>, </html>
